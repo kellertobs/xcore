@@ -60,9 +60,8 @@ psis_flt = (psis_flt-mean(psis_flt(:))).*std(psis(:))./(std(psis_flt(:)) + eps) 
 % eddy noise components
 psiec = (psie_flt(icz(1:end-1),icx(1:end-1))+psie_flt(icz(1:end-1),icx(2:end)) ...
       +  psie_flt(icz(2:end  ),icx(1:end-1))+psie_flt(icz(2:end  ),icx(2:end)))/4;
-psiec([1 end],:) = 0;  % closed top/bottom walls: no eddy noise flux through them
 xieu  =  ddz(psiec,1); xieu = xieu(icz,:);
-xiew  = -ddx(psiec,1); xiew = xiew(:,icx);
+xiew  = -ddx(psiec,1); xiew = xiew(:,icx).*bndtapere;
 
 % taper noise potential fields towards chi=0, chi=0.6
 xtaperw    = (1-exp(-chiw./1e-4)).*(1-exp(-max(0,muw-0.4)./0.05));
