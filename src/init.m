@@ -140,7 +140,8 @@ MapU = reshape(1:NU,Nz+2,Nx+1) + NW;
 % set up shape functions for initial and transient boundary layers
 bndshape  = exp((-ZZ+h/2)/bnd_w);
 bndtaperw = (1 - (exp((-ZZw)/l0h) + exp(-(D-ZZw)/l0h)).*(1-open_sgr));
-bndtapere = (1 - (exp((-ZZw)/L0h) + exp(-(D-ZZw)/L0h)).*(1-open_cnv));
+bndtapers = (1 - (exp((-ZZ+h/2)/l0h) + exp(-(D-ZZ-h/2)/l0h)).*(1-open_sgr));
+bndtapere = (1 - (exp((-ZZ+h/2)/L0h) + exp(-(D-ZZ-h/2)/L0h)).*(1-open_cnv));
 
 % set specified boundaries to no slip, else to free slip
 sds        = -1;
